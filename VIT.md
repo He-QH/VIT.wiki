@@ -4,10 +4,10 @@
 1. 切割原图：对原图使用卷积（卷积核size*size即序列大小，stride为size），然后对卷积结果flatten，就得到了VIT需要的序列（增加通道数至768）。
 1. 拼接[class]token：在序列的最前面拼接一个[1,768]的类别token（concat拼接），用于综合patch中信息，然后用于分类（用patch中的信息总结为这个patch是什么）。
 1. 叠加位置Embedding：加上一个[197,768]的位置信息（相加），给序列中的每个 token 加上一个可学习的位置向量，给每个token增加可学习的位置信息。
-1. 将输入经过多层堆叠的Encoder Block
+1. 将输入经过多层堆叠的Encoder Block。
 
 
 # Encoder Block
 1. 把输入复制两份，一份输入经过layer norm、经过多头注意力、经过Droput，然后与另一份输入进行add。（残差结构）
-1. 然后再经过layer norm、经过MLP Block、经过Droput.
+1. 然后再经过layer norm、经过MLP Block、经过Droput。
  
