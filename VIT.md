@@ -9,3 +9,5 @@
 
 # Encoder Block
 1. 把输入复制两份，一份输入经过layer norm、经过多头注意力、经过Droput，然后与另一份输入进行add。（残差结构）
+1. 然后再经过layer norm、经过MLP Block、经过Droput.
+ 
